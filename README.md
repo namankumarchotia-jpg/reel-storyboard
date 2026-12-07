@@ -20,8 +20,10 @@ dependencies, no network, no API keys.
 
 ## Install
 
+Not on PyPI yet — install from GitHub:
+
 ```bash
-pip install reel-storyboard
+pip install git+https://github.com/namankumarchotia-jpg/reel-storyboard.git
 ```
 
 ## Example (10 lines)
@@ -30,7 +32,7 @@ pip install reel-storyboard
 from reel_storyboard import build, check_storyboard, overlap_ratio
 
 board = build({"hook": "365 days of kal se."}, "reel-1")
-print(overlap_ratio(board))   # 0.24 — voiceover is not the caption
+print(overlap_ratio(board))   # 0.236… — voiceover is not the caption
 print(check_storyboard(board))  # [] — passes the rules
 
 bad = {"sections": [
@@ -38,7 +40,7 @@ bad = {"sections": [
      "on_screen": "hello world", "pause_after": 0.1},
 ]}
 print(check_storyboard(bad))
-# ['overlap ratio 1.00 is >= 0.60 — ...', 'only 0 pause(s) >= 0.4s — ...']
+# ['overlap ratio 0.67 is >= 0.60 — ...', 'only 0 pause(s) >= 0.4s — ...']
 ```
 
 Or from the command line, with a storyboard JSON file
