@@ -20,10 +20,8 @@ dependencies, no network, no API keys.
 
 ## Install
 
-Not on PyPI yet — install from GitHub:
-
 ```bash
-pip install git+https://github.com/namankumarchotia-jpg/reel-storyboard.git
+pip install reel-storyboard
 ```
 
 ## Example (10 lines)
