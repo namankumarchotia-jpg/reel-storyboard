@@ -61,8 +61,8 @@ reel-storyboard examples/storyboard.json --check
 ```
 
 The command prints the overlap ratio (voiceover words that also
-appear on screen), the pause map, and the section count, then exits
-0 because no rule is broken:
+appear on screen), the pause map, total pause time, and the section
+count, then exits 0 because no rule is broken:
 
 ```text
 overlap ratio: 0.29 (must be < 0.60)
@@ -70,6 +70,7 @@ pause after section 0: 0.5s
 pause after section 1: 0.6s
 pause after section 2: 0.5s
 pause after section 3: 0.6s
+total pause time: 2.20s
 sections: 4, total: 15s
 OK — storyboard passes the rules
 ```

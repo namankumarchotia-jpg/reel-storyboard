@@ -198,6 +198,7 @@ def test_cli_check_passes_good_example(tmp_path):
     r = subprocess.run([sys.executable, "-m", "reel_storyboard", str(target),
                         "--check"], capture_output=True, text=True)
     assert r.returncode == 0
+    assert "total pause time: 2.20s" in r.stdout.splitlines()
     assert "OK" in r.stdout
 
 
@@ -221,6 +222,7 @@ def test_cli_check_fails_bad_storyboard(tmp_path):
     r = subprocess.run([sys.executable, "-m", "reel_storyboard", str(target),
                         "--check"], capture_output=True, text=True)
     assert r.returncode == 1
+    assert "total pause time: 0.10s" in r.stdout.splitlines()
     assert "PROBLEM" in r.stdout
 
 

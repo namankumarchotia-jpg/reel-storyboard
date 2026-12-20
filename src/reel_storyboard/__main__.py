@@ -2,9 +2,9 @@
 
 ``storyboard.json`` is a storyboard dict (``sections`` with ``start``,
 ``end``, ``voiceover``, ``on_screen``). Prints the overlap ratio, the
-pause map, and any rule problems. ``--check`` exits non-zero when the
-storyboard breaks a rule. ``--build idea.json`` builds a storyboard
-from an idea dict instead of reading a storyboard file.
+pause map, total pause time, and any rule problems. ``--check`` exits
+non-zero when the storyboard breaks a rule. ``--build idea.json`` builds
+a storyboard from an idea dict instead of reading a storyboard file.
 """
 
 import argparse
@@ -12,7 +12,14 @@ import json
 import sys
 from pathlib import Path
 
-from .storyboard import build, check_storyboard, overlap_ratio, pause_map, voiceover_words
+from .storyboard import (
+    build,
+    check_storyboard,
+    overlap_ratio,
+    pause_map,
+    total_pause_seconds,
+    voiceover_words,
+)
 
 
 def main(argv=None):
@@ -50,6 +57,7 @@ def main(argv=None):
             print("overlap ratio: not applicable (no voiceover words)")
         for i, seconds, reason in pause_map(board["sections"]):
             print("pause after section %d: %.1fs %s" % (i, seconds, reason))
+        print("total pause time: %.2fs" % total_pause_seconds(board["sections"]))
         print("sections: %d, total: %ss" % (len(board["sections"]),
                                             board.get("total_seconds")))
     for problem in problems:
