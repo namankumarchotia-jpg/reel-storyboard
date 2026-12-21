@@ -28,7 +28,7 @@ def main(argv=None):
     p.add_argument("--check", action="store_true",
                    help="exit non-zero if any rule is broken")
     p.add_argument("--quiet", action="store_true",
-                   help="only print problems (or nothing when clean)")
+                   help="print only problems, or a one-line summary with --check")
     args = p.parse_args(argv)
 
     if args.build:
@@ -43,6 +43,13 @@ def main(argv=None):
         return 2
 
     problems = check_storyboard(board)
+    if args.quiet and args.check:
+        if not problems:
+            print("OK")
+            return 0
+        print("1 problem" if len(problems) == 1 else f"{len(problems)} problems")
+        return 1
+
     if not args.quiet:
         if voiceover_words(board):
             print("overlap ratio: %.2f (must be < 0.60)" % overlap_ratio(board))

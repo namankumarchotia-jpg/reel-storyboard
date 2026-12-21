@@ -75,9 +75,10 @@ OK — storyboard passes the rules
 ```
 
 `--check` is the CI gate: exit code 0 means the storyboard passes
-every rule, and 1 means at least one `PROBLEM:` line was printed.
-Add `--quiet` to print only the problems (nothing at all when the
-storyboard is clean).
+every rule, and 1 means at least one rule was broken.
+Use `--check --quiet` for a single line: `OK`, `1 problem`, or a count
+such as `3 problems`. Without `--check`, `--quiet` prints only the
+individual problems (nothing at all when the storyboard is clean).
 
 ## Who this is for
 

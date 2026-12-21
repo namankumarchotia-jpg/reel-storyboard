@@ -201,6 +201,20 @@ def test_cli_check_passes_good_example(tmp_path):
     assert "OK" in r.stdout
 
 
+@pytest.mark.parametrize("count, summary", [(0, "OK"), (1, "1 problem"), (3, "3 problems")])
+def test_cli_quiet_check_prints_only_summary(tmp_path, count, summary):
+    sections = good_sections()
+    for section in sections[:count]:
+        section["on_screen"] = "one two three four five"
+    target = tmp_path / "board.json"
+    target.write_text(json.dumps(board(sections)), encoding="utf-8")
+    r = subprocess.run([sys.executable, "-m", "reel_storyboard", str(target),
+                        "--quiet", "--check"], capture_output=True, text=True)
+    assert r.returncode == (1 if count else 0)
+    assert r.stdout == summary + "\n"
+    assert r.stderr == ""
+
+
 def test_cli_check_on_example_storyboard():
     """The README walks through --check on examples/storyboard.json;
     that command must pass, from the repo root."""
