@@ -66,12 +66,18 @@ def voiceover_text(storyboard):
     return " ".join(s.get("voiceover") or "" for s in storyboard["sections"])
 
 
+def _words(text):
+    """Keep apostrophes and hyphens only when they join groups of letters."""
+    text = text.replace("’", "'").lower()
+    return re.findall(r"[^\W\d_]+(?:['-][^\W\d_]+)*", text)
+
+
 def on_screen_words(storyboard):
     """Lowercased words that appear on screen, in order."""
     words = []
     for s in storyboard["sections"]:
-        words += re.findall(r"[A-Za-z']+", s.get("on_screen") or "")
-    return [w.lower() for w in words]
+        words.extend(_words(s.get("on_screen") or ""))
+    return words
 
 
 def _spoken_text(voiceover):
@@ -80,7 +86,7 @@ def _spoken_text(voiceover):
 
 def voiceover_words(storyboard):
     """Lowercased voiceover words, with [stage directions] removed."""
-    return [w.lower() for w in re.findall(r"[A-Za-z']+", _spoken_text(voiceover_text(storyboard)))]
+    return _words(_spoken_text(voiceover_text(storyboard)))
 
 
 def _caption_overlap(vo, storyboard):
@@ -125,7 +131,7 @@ def check_storyboard(storyboard):
             "only %d pause(s) >= %.1fs — need at least %d, a human breathes"
             % (len(real_pauses), MIN_PAUSE_SECONDS, MIN_PAUSES))
     for i, s in enumerate(sections):
-        n = len(re.findall(r"[A-Za-z']+", s.get("on_screen") or ""))
+        n = len(_words(s.get("on_screen") or ""))
         if n > MAX_ON_SCREEN_WORDS:
             problems.append(
                 "section %d has %d on-screen words (max %d): %r"

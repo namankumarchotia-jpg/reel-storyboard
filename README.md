@@ -15,6 +15,9 @@ dependencies, no network, no API keys.
 - **Pauses are real silences**, not "..." in the text. At least 3
   pauses of 0.4s or more, made as silence gaps in the voice track.
 - **One text layer on screen**, 1–4 words, may be absent on some cuts.
+  Contractions and hyphenated words count once each. “Don’t skip a
+  check-in!” has four words. The overlap check uses the same rule and
+  treats straight and curly apostrophes alike.
 - Numbers are words, never digits, in the voiceover.
 - Footage must match the words, or use a plain dark background.
 

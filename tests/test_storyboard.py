@@ -62,6 +62,29 @@ def test_on_screen_words_lowercased():
     assert on_screen_words(b) == ["not", "much", "this", "year"]
 
 
+@pytest.mark.parametrize("line, words", [
+    ("don't miss two.", ["don't", "miss", "two"]),
+    ("'Don’t' skip a check-in!", ["don't", "skip", "a", "check-in"]),
+    ("Café — 'state-of-the-art' ... '", ["café", "state-of-the-art"]),
+])
+def test_on_screen_words_keep_internal_apostrophes_and_hyphens(line, words):
+    assert on_screen_words(board([{"on_screen": line}])) == words
+
+
+def test_word_limit_counts_a_hyphenated_word_and_contraction_once_each():
+    sections = good_sections()
+    sections[0]["on_screen"] = "Don’t skip a check-in!"
+    assert check_storyboard(board(sections)) == []
+    sections[0]["on_screen"] += " Today."
+    assert any("5 on-screen words" in p for p in check_storyboard(board(sections)))
+
+
+def test_overlap_uses_the_same_words_for_voiceover_and_screen():
+    b = board([{"voiceover": "[quietly] Don't skip a check-in.",
+                "on_screen": "‘Don’t’ skip a check-in!"}])
+    assert overlap_ratio(b) == 1.0
+
+
 def test_voiceover_text_joins_sections():
     text = voiceover_text(board(good_sections()))
     assert text.startswith("[quietly] Bro said")
